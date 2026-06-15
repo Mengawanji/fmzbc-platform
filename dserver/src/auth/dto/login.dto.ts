@@ -4,11 +4,11 @@ import { ApiProperty } from '@nestjs/swagger';
 export class LoginDto {
   @ApiProperty({ example: 'pastor@fmzbc.org' })
   @IsEmail()
-  email: string;
+  email!: string;
 
   @ApiProperty({ example: '••••••••' })
   @IsString()
   @MinLength(8)
   @MaxLength(72)
-  password: string;
+  password!: string;
 }

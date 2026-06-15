@@ -5,14 +5,14 @@ import {
 @Entity('roles')
 export class Role {
   @PrimaryGeneratedColumn('uuid')
-  id: string;
+  id!: string;
 
   @Column({ length: 50, unique: true })
-  name: string;
+  name!: string;
 
   @Column({ type: 'jsonb', default: {} })
-  permissions: Record<string, boolean>;
+  permissions!: Record<string, boolean>;
 
   @CreateDateColumn({ name: 'created_at' })
-  createdAt: Date;
+  createdAt!: Date;
 }

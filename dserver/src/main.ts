@@ -29,7 +29,7 @@ async function bootstrap() {
   // Global pipes, filters, interceptors
   app.useGlobalPipes(
     new ValidationPipe({
-      whitelist: true,          // strip unknown fields
+      whitelist: true,
       forbidNonWhitelisted: true,
       transform: true,
       transformOptions: { enableImplicitConversion: true },
