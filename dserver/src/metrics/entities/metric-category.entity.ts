@@ -5,24 +5,24 @@ import {
 @Entity('metric_categories')
 export class MetricCategory {
   @PrimaryGeneratedColumn('uuid')
-  id: string;
+  id!: string;
 
   @Column({ length: 100 })
-  name: string;
+  name!: string;
 
   @Index()
   @Column({ length: 60 })
-  pillar: string;
+  pillar!: string;
 
   @Column({ nullable: true })
-  description: string;
+  description!: string;
 
   @Column({ name: 'sort_order', type: 'smallint', default: 0 })
-  sortOrder: number;
+  sortOrder!: number;
 
   @Column({ name: 'is_active', default: true })
-  isActive: boolean;
+  isActive!: boolean;
 
   @CreateDateColumn({ name: 'created_at' })
-  createdAt: Date;
+  createdAt!: Date;
 }

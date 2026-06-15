@@ -7,48 +7,48 @@ import { MetricCategory } from './metric-category.entity';
 @Entity('kpi_definitions')
 export class KpiDefinition {
   @PrimaryGeneratedColumn('uuid')
-  id: string;
+  id!: string;
 
   @Column({ name: 'category_id' })
-  categoryId: string;
+  categoryId!: string;
 
   @ManyToOne(() => MetricCategory)
   @JoinColumn({ name: 'category_id' })
-  category: MetricCategory;
+  category!: MetricCategory;
 
   @Column({ length: 150 })
-  name: string;
+  name!: string;
 
   @Column({ nullable: true })
-  description: string;
+  description!: string;
 
   @Column({ nullable: true })
-  formula: string;
+  formula!: string;
 
   @Column({ length: 30, nullable: true })
-  unit: string;
+  unit!: string;
 
   @Column({ name: 'target_value', type: 'numeric', precision: 12, scale: 2, nullable: true })
-  targetValue: number;
+  targetValue!: number;
 
   @Column({ length: 150, nullable: true })
-  owner: string;
+  owner!: string;
 
   @Column({ name: 'data_source', length: 150, nullable: true })
-  dataSource: string;
+  dataSource!: string;
 
   @Column({ name: 'update_frequency', length: 20, nullable: true })
-  updateFrequency: string;
+  updateFrequency!: string;
 
   @Column({ name: 'governance_ref', length: 255, nullable: true })
-  governanceRef: string;
+  governanceRef!: string;
 
   @Column({ name: 'is_active', default: true })
-  isActive: boolean;
+  isActive!: boolean;
 
   @CreateDateColumn({ name: 'created_at' })
-  createdAt: Date;
+  createdAt!: Date;
 
   @UpdateDateColumn({ name: 'updated_at' })
-  updatedAt: Date;
+  updatedAt!: Date;
 }
